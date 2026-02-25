@@ -1,0 +1,181 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Page background – subtle official gradient */
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f7fa 0%, #eef3f8 50%, #ffffff 100%);
+  color: #0A2A43;
+}
+
+/* =========================
+   Navbar
+   ========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: linear-gradient(
+    90deg,
+    #0A2A43 0%,
+    #0b3d91 60%,
+    #0A2A43 100%
+  );
+  color: white;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 24px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #e3f2fd;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   Hero Section (Home page)
+   ========================= */
+.hero {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+}
+
+.hero h1 {
+  font-size: 40px;
+  color: #0A2A43;
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+  font-size: 22px;
+  color: #1E88E5;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #37474f;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.start-btn,
+.btn-primary {
+  padding: 12px 22px;
+  background: linear-gradient(180deg, #1E88E5 0%, #1565C0 100%);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.start-btn:hover,
+.btn-primary:hover {
+  background: linear-gradient(180deg, #1565C0 0%, #0d47a1 100%);
+}
+
+/* =========================
+   Assistant Page Layout
+   ========================= */
+.assistant-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* =========================
+   Cards (Main Form Look)
+   ========================= */
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.card h2 {
+  margin-bottom: 12px;
+  color: #0A2A43;
+}
+
+.card h3 {
+  margin: 16px 0 10px;
+  color: #0A2A43;
+}
+
+/* =========================
+   Inputs
+   ========================= */
+.file-input,
+.chat-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #b0bec5;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.chat-input::placeholder {
+  color: #90a4ae;
+}
+
+/* =========================
+   Info / Status Box
+   ========================= */
+.answer-box {
+  margin-top: 16px;
+  padding: 12px;
+  border-left: 4px solid #1E88E5;
+  background: #e3f2fd;
+  border-radius: 4px;
+  color: #0A2A43;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Footer (optional)
+   ========================= */
+footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: #607d8b;
+}

@@ -1,0 +1,36 @@
+{
+  "source_pdf": "4378356564ec4492b4a1f4bda4158218.pdf",
+  "original_name": "blank_gov_scholarship_form.pdf",
+  "government_check": {
+    "is_government_doc": true,
+    "confidence": "high",
+    "score": 10,
+    "matched_indicators": [
+      "government of india",
+      "government",
+      "ministry",
+      "department",
+      "nta",
+      "reference no",
+      "certificate",
+      "application form",
+      "income certificate",
+      "gov.in"
+    ]
+  },
+  "chunk_params": {
+    "max_chars": 1200,
+    "overlap_chars": 200
+  },
+  "chunk_count": 2,
+  "chunks": [
+    {
+      "chunk_id": 0,
+      "text": "--- Page 1 ---\nGovernment of India — Student Scholarship Application Form\nForm ID: GOI-SS-2026/01 Department: Ministry of Education\nPurpose: Apply for the National Merit Scholarship (NMS)\nSECTION A — Applicant Details\nFill in BLOCK letters. Fields marked * are mandatory.\n1. Full Name *\n2. Date of Birth (DD/MM/YYYY) *\n3. Gender *\n4. Mobile Number *\n5. Email ID\n6. Address (House No, Street, City) *\n7. State *\n8. PIN Code *\n9. Aadhaar Number (optional)\nSECTION B — Education Details\n10. Institution/College Name *\n11. Course/Program *\n12. Year/Semester *\n13. University/Board *\n14. Previous Year Percentage/CGPA *\n15. Category *\n16. Annual Family Income (INR) *\n17. Bank Account Number *\n18. IFSC Code *\nSECTION C — Enclosures & Submission\nRequired Enclosures (attach self-attested copies):\n(cid:127) Aadhaar copy (optional)\n(cid:127) Income Certificate (issued within last 6 months) *\n(cid:127) Previous year marksheet/grade card *\n(cid:127) Bank passbook first page or cancelled cheque *\n(cid:127) Category certificate (if applicable)\nNEXT STEPS (after filling this form):\n(cid:127) Verify all mandatory fields marked * are filled.\n(cid:127) Attach required enclosures listed above.\n(cid:127) Subm"
+    },
+    {
+      "chunk_id": 1,
+      "text": "Category certificate (if applicable)\nNEXT STEPS (after filling this form):\n(cid:127) Verify all mandatory fields marked * are filled.\n(cid:127) Attach required enclosures listed above.\n(cid:127) Subm\n Category certificate (if applicable)\nNEXT STEPS (after filling this form):\n(cid:127) Verify all mandatory fields marked * are filled.\n(cid:127) Attach required enclosures listed above.\n(cid:127) Submit online at: https://scholarship.gov.in OR to Institution Office.\n(cid:127) Obtain acknowledgment receipt with Application Reference No.\n(cid:127) Track status using Reference No.\nDECLARATION:\nI hereby declare that the information provided above is true and correct to the best of my knowledge.\nPlace: Date: Signature:"
+    }
+  ]
+}

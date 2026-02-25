@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CiViC AI - Assistant</title>
+
+  <!-- Your existing theme -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+
+  <!-- New chat styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}?v=2">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">CiViC AI</div>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('home') }}">Home</a></li>
+      <li><a href="{{ url_for('assistant') }}">Assistant</a></li>
+    </ul>
+  </nav>
+
+  <div class="assistant-container">
+    <div class="card">
+      <h2>Government Document Chat Assistant</h2>
+      <hr>
+
+      <!-- Upload -->
+      <h3>1. Upload Document</h3>
+      <div class="answer-box">
+        <strong>Allowed file types:</strong> PDF, JPG, PNG<br>
+        <strong>Maximum file size:</strong> 20 MB<br>
+        <strong>Tip:</strong> Upload one PDF, then ask multiple questions about the same document.
+      </div>
+
+      <input class="file-input" type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png">
+      <button type="button" class="btn-primary" id="uploadBtn">Upload</button>
+
+      <div class="answer-box" id="uploadStatus" style="display:none;"></div>
+
+      <!-- Active doc -->
+      <div class="active-doc">
+        <b>Active document:</b> <span id="activeDocName">None</span>
+      </div>
+
+      <hr>
+
+      <!-- Quick Actions -->
+      <h3>2. Quick Actions</h3>
+      <div class="chips">
+        <div class="chip" data-q="Summarize this document">Summary</div>
+        <div class="chip" data-q="Write a request letter based on this document">Request Letter</div>
+        <div class="chip" data-q="What should I do next?">Next Steps</div>
+        <div class="chip" data-q="Help me fill this form">Form Help</div>
+        <div class="chip" data-q="Extract key details in JSON">Extract Details</div>
+      </div>
+
+      <hr>
+
+      <!-- Chat -->
+      <h3>3. Chat</h3>
+      <div class="chatbox" id="chatBox"></div>
+
+      <div class="composer">
+        <input type="text" id="questionInput" placeholder="Type your question (example: What is the roll number?)">
+        <button type="button" class="btn-primary" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const uploadBtn = document.getElementById("uploadBtn");
+    const fileInput = document.getElementById("docFile");
+    const statusBox = document.getElementById("uploadStatus");
+    const activeDocName = document.getElementById("activeDocName");
+
+    const chatBox = document.getElementById("chatBox");
+    const questionInput = document.getElementById("questionInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function showStatus(message) {
+      statusBox.style.display = "block";
+      statusBox.textContent = message;
+    }
+
+    function addMessage(role, text) {
+      const msg = document.createElement("div");
+      msg.className = "msg " + (role === "user" ? "user" : "bot");
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.textContent = text;
+
+      if (text.length > 500) {
+      bubble.classList.add("long");
+      }
+
+      msg.appendChild(bubble);
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function refreshActiveDoc() {
+      try {
+        const r = await fetch("/active_doc");
+        const d = await r.json();
+        if (d.success && d.active_original_name) {
+          activeDocName.textContent = d.active_original_name;
+        } else {
+          activeDocName.textContent = "None";
+        }
+      } catch (e) {
+        activeDocName.textContent = "None";
+      }
+    }
+
+    // Upload
+    uploadBtn.addEventListener("click", async () => {
+      statusBox.style.display = "none";
+
+      if (!fileInput.files.length) {
+        showStatus("⚠️ Please choose a file first.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      uploadBtn.disabled = true;
+      showStatus("Uploading and indexing...");
+
+      try {
+        const response = await fetch("/upload", { method: "POST", body: formData });
+        const data = await response.json();
+
+        if (data.success) {
+          let extra = "";
+          if (data.text_extracted === false) {
+            extra = " ⚠️ (Scanned PDF: OCR needed)";
+          } else if (data.chunk_count > 0) {
+            extra = ` ✅ (${data.chunk_count} chunks indexed)`;
+          }
+
+          showStatus("✅ Uploaded successfully: " + data.original_name + extra);
+          addMessage("bot", `✅ Uploaded: ${data.original_name}\nNow you can ask multiple questions about this document.`);
+          fileInput.value = "";
+          await refreshActiveDoc();
+        } else {
+          showStatus("❌ " + (data.message || "Upload failed."));
+        }
+      } catch (err) {
+        console.error(err);
+        showStatus("❌ Upload failed. Please try again.");
+      } finally {
+        uploadBtn.disabled = false;
+      }
+    });
+
+    // Ask
+    async function sendQuestion(q) {
+      q = (q || "").trim();
+      if (!q) {
+        addMessage("bot", "⚠️ Please type a question first.");
+        return;
+      }
+
+      addMessage("user", q);
+      sendBtn.disabled = true;
+
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          addMessage("bot", data.answer || "No answer returned.");
+        } else {
+          addMessage("bot", "❌ " + (data.message || "Ask failed."));
+        }
+      } catch (err) {
+        console.error(err);
+        addMessage("bot", "❌ Ask failed. Check server logs.");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    sendBtn.addEventListener("click", async () => {
+      const q = questionInput.value;
+      questionInput.value = "";
+      await sendQuestion(q);
+    });
+
+    questionInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const q = questionInput.value;
+        questionInput.value = "";
+        await sendQuestion(q);
+      }
+    });
+
+    // Chips
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", async () => {
+        await sendQuestion(chip.getAttribute("data-q"));
+      });
+    });
+
+    // Start
+    refreshActiveDoc();
+    addMessage("bot", "👋 Upload a government PDF, then chat with me. Ask multiple questions about the same document.");
+  </script>
+
+</body>
+</html>

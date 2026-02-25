@@ -1,0 +1,96 @@
+/* chatbot.css (extra styles only for assistant chat UI) */
+
+.active-doc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #0A2A43;
+  background: #ffffff;
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.chatbox {
+  margin-top: 14px;
+  height: 420px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #dbe3ea;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.msg {
+  display: flex;
+  margin: 10px 0;
+  align-items: flex-start;
+}
+
+.msg.user { justify-content: flex-end; }
+.msg.bot  { justify-content: flex-start; }
+
+.chat-bubble {
+  max-width: 75%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.msg.user .chat-bubble {
+  background: #1E88E5;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.msg.bot .chat-bubble {
+  background: #e3f2fd;
+  color: #0A2A43;
+  border-left: 4px solid #1E88E5;
+  border-bottom-left-radius: 4px;
+
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.composer {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.composer input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #b0bec5;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.chips {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 10px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #dbe3ea;
+  font-size: 13px;
+  cursor: pointer;
+  color: #0A2A43;
+}
+
+.chip:hover {
+  background: #e3f2fd;
+}
+
+.msg.bot .chat-bubble.long {
+  max-width: 90%;
+}

@@ -1,0 +1,36 @@
+{
+  "source_pdf": "c09516ca9a784b16969e55ab90996a17.pdf",
+  "original_name": "Result.pdf",
+  "government_check": {
+    "is_government_doc": true,
+    "confidence": "high",
+    "score": 10,
+    "matched_indicators": [
+      "official",
+      "ugc",
+      "nta",
+      "scorecard",
+      "result",
+      "percentile",
+      "assistant professor",
+      "ph.d",
+      "certificate",
+      "application form"
+    ]
+  },
+  "chunk_params": {
+    "max_chars": 1200,
+    "overlap_chars": 200
+  },
+  "chunk_count": 2,
+  "chunks": [
+    {
+      "chunk_id": 0,
+      "text": "--- Page 1 ---\nUGC - NET December 2025\nScorecard\nRoll Number: KL120500161 Application Number: 250520913643\nCandidate's Name: FATHIMA NOURIN KP\nMother's Name: SAKEENA ERRECKAL\nFather's Name: ABDUL GAFOOR KOLATAPOYIL\nCategory: OBC- NCL (Central List) PwD/PwBD*: No\nGender: Female Date of Birth: 12/08/2003\nSubject: Computer Science and Applications(087)\nNo. of Candidates in this Subject Registered: 50017 Appeared: 36653\nApplied on the basis of: Master's Degree\nApplied for: ASSISTANT PROFESSOR\n645EBBA0E40612C2465F9CD04CA7CE18\nPaper Maximum Marks Marks Obtained Percentile Score Obtained\nTotal (Paper – 1 + Paper – 2): 300 132 84.1759201\nTotal Marks Obtained in Words: One Hundred Thirty Two Only\nTotal Percentile Score Obtained in Words: Eighty Four point One Seven Five Nine Two Zero One Only\nResult: QUALIFIED FOR ADMISSION TO Ph.D. ONLY\n'*' VI-Visually Impaired, HI- Hearing Impaired, LM-Locomotor Disability, OD-Other Disability\nDate of Issue: 04.02.2026\nDirector (Exam), NTA\nSubject – wise/Category – wise cut-offs are available on the website of NTA.\nNote:\n1. This electronically generated scorecard is the official result declared by NTA and does not require any\nsignature.\n2. The Candidate’s"
+    },
+    {
+      "chunk_id": 1,
+      "text": "gory – wise cut-offs are available on the website of NTA.\nNote:\n1. This electronically generated scorecard is the official result declared by NTA and does not require any\nsignature.\n2. The Candidate’s\ngory – wise cut-offs are available on the website of NTA.\nNote:\n1. This electronically generated scorecard is the official result declared by NTA and does not require any\nsignature.\n2. The Candidate’s particulars, including Category and PwD/PwBD, have been indicated as mentioned by the\ncandidate in the online Application Form.\n3. Subject-wise Cut-Off is based on the Marks/Percentile.\n4. Candidate, if found submitting wrong information or tampering with the Score Card at any stage, will be\nconsidered as using unfair practices. NTA will cancel the candidature and take legal action as per\napplicable laws.\n5. In the case of qualified candidates, JRF award letter/e-certificate will be issued separately.\n6. For detailed information, the award letter/e-certificate and the Information Bulletin may be referred to.\nApplication No. - 250520913643 IP Address - 210.212.227.213 Date & Time - 05/02/2026 13:28:30"
+    }
+  ]
+}

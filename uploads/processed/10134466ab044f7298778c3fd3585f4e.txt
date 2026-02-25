@@ -1,0 +1,27 @@
+
+--- Page 1 ---
+Hall Ticket
+S2 (R) MCA Exam, May 2025
+Name : FATHIMA NOURIN KP
+Register No. : TKM24MCA-2033
+Branch : MASTER OF COMPUTER APPLICATIONS
+Examination Month & Year : May , 2025
+Address : Kolatappoyil Panakode Valiyaparamba Kozhikode 673572
+Contact : 8301915600
+Eligible Courses
+SI.No Slot Code Name
+1 A 23MCAJ202 Web Application Development
+2 B 23MCAP204 Object Oriented Programming (JAVA)
+3 C 23MCAP206 Advanced Database Management Systems
+4 D 23MCAE244 Data Mining
+5 I 23MCAP208 Cloud Computing
+6 J 23MCAP210 Applied Statistics with R
+7 K 23MCAP212 Virtualisation and Containers
+College Seal Sd/-
+CONTROLLER OF EXAMINATIONS
+Generated on : 28-05-2025
+Note : Exam registration is provisional for students with malpractice, if the decision is pending. Please note that the exam appearance of
+such students will be cancelled if the decision states debarring for this exam. If any qualifying criteria/documents are not valid/insufficient,
+exam registration may get cancelled.
+Along with this examination hall ticket, College ID card is mandatory for entry into the examination hall
+*This document is computer generated and does not require signature

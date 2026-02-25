@@ -1,0 +1,40 @@
+{
+  "source_pdf": "0570e2e253b746d09b13c1a28f72f7d5.pdf",
+  "original_name": "sample_gov_form_scholarship.pdf",
+  "government_check": {
+    "is_government_doc": true,
+    "confidence": "high",
+    "score": 10,
+    "matched_indicators": [
+      "government of india",
+      "government",
+      "ministry",
+      "department",
+      "nta",
+      "reference no",
+      "certificate",
+      "application form",
+      "income certificate",
+      "gov.in"
+    ]
+  },
+  "chunk_params": {
+    "max_chars": 1200,
+    "overlap_chars": 200
+  },
+  "chunk_count": 3,
+  "chunks": [
+    {
+      "chunk_id": 0,
+      "text": "--- Page 1 ---\nGovernment of India — Student Scholarship Application Form (Sample)\nForm ID: GOI-SS-2026/01 Department: Ministry of Education (Sample)\nPurpose: Apply for the National Merit Scholarship (NMS) — Academic Year 2026-27\nSECTION A — Applicant Details\nFill in BLOCK letters. Fields marked * are mandatory.\n1. Full Name * Ayesha Rahman\n2. Date of Birth (DD/MM/YYYY) * 14/02/2006\n3. Gender * Female\n4. Mobile Number * 98765 43210\n5. Email ID ayesha.rahman@example.com\n6. Address (House No, Street, City) * 12A, Lake View Road, Kochi\n7. State * Kerala\n8. PIN Code * 682001\n9. Aadhaar Number (optional) 1234 5678 9123\nSECTION B — Education Details\n10. Institution/College Name * Government Arts & Science College, Kochi\n11. Course/Program * B.Sc. Computer Science\n12. Year/Semester * 1st Year / Semester 2\n13. University/Board * Mahatma Gandhi University\n14. Previous Year Percentage/CGPA * 92.4%\n15. Category * OBC\n16. Annual Family Income (INR) * 180000\n17. Bank Account Number * 123456789012\n18. IFSC Code * SBIN0000123\nSECTION C — Enclosures & Submission\nRequired Enclosures (attach self-attested copies):\n(cid:127) 1) Aadhaar copy (optional)\n(cid:127) 2) Income Certificate (issued within la"
+    },
+    {
+      "chunk_id": 1,
+      "text": "8. IFSC Code * SBIN0000123\nSECTION C — Enclosures & Submission\nRequired Enclosures (attach self-attested copies):\n(cid:127) 1) Aadhaar copy (optional)\n(cid:127) 2) Income Certificate (issued within la\n8. IFSC Code * SBIN0000123\nSECTION C — Enclosures & Submission\nRequired Enclosures (attach self-attested copies):\n(cid:127) 1) Aadhaar copy (optional)\n(cid:127) 2) Income Certificate (issued within last 6 months) *\n(cid:127) 3) Previous year marksheet/grade card *\n(cid:127) 4) Bank passbook first page or cancelled cheque *\n(cid:127) 5) Category certificate (if applicable)\nNEXT STEPS (after filling this form):\n(cid:127) Step 1: Verify all mandatory fields marked * are filled.\n(cid:127) Step 2: Attach required enclosures listed above.\n(cid:127) Step 3: Submit online at: https://scholarship.gov.in (Sample) OR submit to your Institution Scholarship Cell.\n(cid:127) Step 4: Obtain acknowledgment receipt with Application Reference No.\n(cid:127) Step 5: Track status using Reference No. within 7 working days.\nDECLARATION:\nI hereby declare that the information provided above is true and correct to the best of my knowledge. I unders\ntand that providing false information may lead to rejection of my application.\nPlace: Kochi Date: 25/02/2026 Signature: A. Rahman"
+    },
+    {
+      "chunk_id": 2,
+      "text": "ovided above is true and correct to the best of my knowledge. I unders\ntand that providing false information may lead to rejection of my application.\nPlace: Kochi Date: 25/02/2026 Signature: A. Rahman\ny application.\nPlace: Kochi Date: 25/02/2026 Signature: A. Rahman"
+    }
+  ]
+}

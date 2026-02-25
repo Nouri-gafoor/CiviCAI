@@ -1,0 +1,42 @@
+
+--- Page 1 ---
+Government of India — Student Scholarship Application Form
+Form ID: GOI-SS-2026/01 Department: Ministry of Education
+Purpose: Apply for the National Merit Scholarship (NMS)
+SECTION A — Applicant Details
+Fill in BLOCK letters. Fields marked * are mandatory.
+1. Full Name *
+2. Date of Birth (DD/MM/YYYY) *
+3. Gender *
+4. Mobile Number *
+5. Email ID
+6. Address (House No, Street, City) *
+7. State *
+8. PIN Code *
+9. Aadhaar Number (optional)
+SECTION B — Education Details
+10. Institution/College Name *
+11. Course/Program *
+12. Year/Semester *
+13. University/Board *
+14. Previous Year Percentage/CGPA *
+15. Category *
+16. Annual Family Income (INR) *
+17. Bank Account Number *
+18. IFSC Code *
+SECTION C — Enclosures & Submission
+Required Enclosures (attach self-attested copies):
+(cid:127) Aadhaar copy (optional)
+(cid:127) Income Certificate (issued within last 6 months) *
+(cid:127) Previous year marksheet/grade card *
+(cid:127) Bank passbook first page or cancelled cheque *
+(cid:127) Category certificate (if applicable)
+NEXT STEPS (after filling this form):
+(cid:127) Verify all mandatory fields marked * are filled.
+(cid:127) Attach required enclosures listed above.
+(cid:127) Submit online at: https://scholarship.gov.in OR to Institution Office.
+(cid:127) Obtain acknowledgment receipt with Application Reference No.
+(cid:127) Track status using Reference No.
+DECLARATION:
+I hereby declare that the information provided above is true and correct to the best of my knowledge.
+Place: Date: Signature:
