@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>CiViC AI - Assistant</title>
-
-  <!-- Your existing theme -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
-
-  <!-- New chat styles -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='chatbot.css') }}?v=3">
 </head>
 
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar">
     <div class="logo">CiViC AI</div>
     <ul class="nav-links">
@@ -24,31 +20,35 @@
 
   <div class="assistant-container">
     <div class="card">
+
       <h2>Government Document Chat Assistant</h2>
       <hr>
 
-      <!-- Upload -->
       <h3>1. Upload Document</h3>
+
       <div class="answer-box">
         <strong>Allowed file types:</strong> PDF, JPG, PNG<br>
-        <strong>Maximum file size:</strong> 20 MB<br>
-        <strong>Tip:</strong> Upload one PDF, then ask multiple questions about the same document.
+        <strong>Tip:</strong> Upload one file, then ask multiple questions about the same document.
       </div>
 
-      <input class="file-input" type="file" id="docFile" accept=".pdf,.jpg,.jpeg,.png">
+      <input
+        class="file-input"
+        type="file"
+        id="docFile"
+        accept=".pdf,.jpg,.jpeg,.png"
+      >
       <button type="button" class="btn-primary" id="uploadBtn">Upload</button>
 
       <div class="answer-box" id="uploadStatus" style="display:none;"></div>
 
-      <!-- Active doc -->
       <div class="active-doc">
         <b>Active document:</b> <span id="activeDocName">None</span>
       </div>
 
       <hr>
 
-      <!-- Quick Actions -->
       <h3>2. Quick Actions</h3>
+
       <div class="chips">
         <div class="chip" data-q="Summarize this document">Summary</div>
         <div class="chip" data-q="Write a request letter based on this document">Request Letter</div>
@@ -59,18 +59,49 @@
 
       <hr>
 
-      <!-- Chat -->
       <h3>3. Chat</h3>
+
       <div class="chatbox" id="chatBox"></div>
 
       <div class="composer">
-        <input type="text" id="questionInput" placeholder="Type your question (example: What is the roll number?)">
+        <input
+          type="text"
+          id="questionInput"
+          placeholder="Type your question (example: What is the roll number?)"
+        >
+
+        <button type="button" class="btn-primary" id="micBtn" title="Record voice">🎤</button>
+
+        <div id="recIndicator" class="rec-indicator" style="display:none;">
+          <span class="rec-dot"></span>
+          <span class="rec-text">Recording</span>
+          <span id="recTimer" class="rec-timer">00:00</span>
+          <span class="rec-waves">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+
         <button type="button" class="btn-primary" id="sendBtn">Send</button>
       </div>
+
+      <div id="langModal" class="lang-modal" style="display:none;">
+        <div class="lang-modal-content">
+          <button class="lang-close" id="langCloseBtn" type="button">✖</button>
+          <h4>Choose voice language</h4>
+          <button type="button" class="btn-primary lang-option" data-lang="en">English</button>
+          <button type="button" class="btn-primary lang-option" data-lang="ml">Malayalam</button>
+        </div>
+      </div>
+
+      <div class="answer-box" style="margin-top:12px;">
+        <b>Voice:</b> Malayalam & English supported
+      </div>
+
     </div>
   </div>
 
   <script>
+    // ===================== ELEMENTS =====================
     const uploadBtn = document.getElementById("uploadBtn");
     const fileInput = document.getElementById("docFile");
     const statusBox = document.getElementById("uploadStatus");
@@ -80,43 +111,204 @@
     const questionInput = document.getElementById("questionInput");
     const sendBtn = document.getElementById("sendBtn");
 
+    const micBtn = document.getElementById("micBtn");
+    const recIndicator = document.getElementById("recIndicator");
+    const recTimer = document.getElementById("recTimer");
+
+    const langModal = document.getElementById("langModal");
+    const langCloseBtn = document.getElementById("langCloseBtn");
+
+    // ===================== STATE =====================
+    let lastBotAnswer = "";
+    let lastLang = "ml";
+    let selectedVoiceLang = "ml";
+    let recording = false;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+
+    let recStartAt = 0;
+    let recTimerInterval = null;
+
+    let currentAudio = null;
+
+    // ===================== UI HELPERS =====================
     function showStatus(message) {
       statusBox.style.display = "block";
       statusBox.textContent = message;
     }
 
-    function addMessage(role, text) {
-      const msg = document.createElement("div");
-      msg.className = "msg " + (role === "user" ? "user" : "bot");
-
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.textContent = text;
-
-      if (text.length > 500) {
-      bubble.classList.add("long");
+    function detectTextLanguage(text) {
+      const t = (text || "").trim();
+      if (/[\u0D00-\u0D7F]/.test(t)) {
+        return "ml";
       }
+      return "en";
+    }
 
-      msg.appendChild(bubble);
-      chatBox.appendChild(msg);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    function startRecUI() {
+      recIndicator.style.display = "inline-flex";
+      micBtn.classList.add("mic-recording");
+      micBtn.textContent = "⏹";
+      micBtn.title = "Stop recording";
+
+      recStartAt = Date.now();
+      recTimer.textContent = "00:00";
+
+      recTimerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - recStartAt) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        recTimer.textContent = `${mm}:${ss}`;
+      }, 200);
+    }
+
+    function stopRecUI() {
+      recIndicator.style.display = "none";
+      micBtn.classList.remove("mic-recording");
+      micBtn.textContent = "🎤";
+      micBtn.title = "Record voice";
+
+      if (recTimerInterval) {
+        clearInterval(recTimerInterval);
+      }
+      recTimerInterval = null;
+    }
+
+    function openLanguageModal() {
+      langModal.style.display = "flex";
+    }
+
+    function closeLanguageModal() {
+      langModal.style.display = "none";
     }
 
     async function refreshActiveDoc() {
       try {
         const r = await fetch("/active_doc");
         const d = await r.json();
-        if (d.success && d.active_original_name) {
-          activeDocName.textContent = d.active_original_name;
-        } else {
-          activeDocName.textContent = "None";
-        }
+        activeDocName.textContent =
+          (d.success && d.active_original_name) ? d.active_original_name : "None";
       } catch (e) {
         activeDocName.textContent = "None";
       }
     }
 
-    // Upload
+    // ===================== MESSAGE RENDER =====================
+    function addMessage(role, text, audioUrl = null) {
+      const msg = document.createElement("div");
+      msg.className = "msg " + (role === "user" ? "user" : "bot");
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.textContent = text || "";
+
+      if ((text || "").length > 500) {
+        bubble.classList.add("long");
+      }
+
+      msg.appendChild(bubble);
+
+      if (role === "bot") {
+        lastBotAnswer = text || "";
+
+        const controls = document.createElement("div");
+        controls.className = "audio-controls";
+
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "audio-btn";
+        playBtn.title = "Play";
+        playBtn.textContent = "🔊";
+
+        const stopBtn = document.createElement("button");
+        stopBtn.type = "button";
+        stopBtn.className = "audio-btn";
+        stopBtn.title = "Stop";
+        stopBtn.textContent = "⏹";
+
+        const resumeBtn = document.createElement("button");
+        resumeBtn.type = "button";
+        resumeBtn.className = "audio-btn";
+        resumeBtn.title = "Resume";
+        resumeBtn.textContent = "⏯";
+
+        const restartBtn = document.createElement("button");
+        restartBtn.type = "button";
+        restartBtn.className = "audio-btn";
+        restartBtn.title = "Restart";
+        restartBtn.textContent = "🔁";
+
+        let messageAudio = audioUrl ? new Audio(audioUrl + "?t=" + Date.now()) : null;
+
+        
+        playBtn.addEventListener("click", async () => {
+          if (messageAudio) {
+            try {
+              if (currentAudio && currentAudio !== messageAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+              }
+              currentAudio = messageAudio;
+              await messageAudio.play();
+            } catch (e) {
+              console.error("Play failed:", e);
+            }
+          }
+        });
+
+        stopBtn.addEventListener("click", () => {
+          if (messageAudio && !messageAudio.paused) {
+            messageAudio.pause();
+          }
+        });
+
+        resumeBtn.addEventListener("click", async () => {
+          if (messageAudio && messageAudio.paused) {
+            try {
+              if (currentAudio && currentAudio !== messageAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+              }
+              currentAudio = messageAudio;
+              await messageAudio.play();
+            } catch (e) {
+              console.error("Resume failed:", e);
+            }
+          }
+        });
+
+        restartBtn.addEventListener("click", async () => {
+          try {
+            if (messageAudio) {
+              if (currentAudio && currentAudio !== messageAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+              }
+              currentAudio = messageAudio;
+              messageAudio.currentTime = 0;
+              await messageAudio.play();
+            } else {
+              playBtn.click();
+            }
+          } catch (e) {
+            console.error("Restart failed:", e);
+          }
+        });
+
+        controls.appendChild(playBtn);
+        controls.appendChild(stopBtn);
+        controls.appendChild(resumeBtn);
+        controls.appendChild(restartBtn);
+
+        msg.appendChild(controls);
+      }
+
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // ===================== UPLOAD =====================
     uploadBtn.addEventListener("click", async () => {
       statusBox.style.display = "none";
 
@@ -132,37 +324,54 @@
       showStatus("Uploading and indexing...");
 
       try {
-        const response = await fetch("/upload", { method: "POST", body: formData });
+        const response = await fetch("/upload", {
+          method: "POST",
+          body: formData
+        });
+
         const data = await response.json();
 
         if (data.success) {
-          let extra = "";
-          if (data.text_extracted === false) {
-            extra = " ⚠️ (Scanned PDF: OCR needed)";
-          } else if (data.chunk_count > 0) {
-            extra = ` ✅ (${data.chunk_count} chunks indexed)`;
-          }
-
+          const extra = data.chunk_count ? ` (${data.chunk_count} chunks indexed)` : "";
           showStatus("✅ Uploaded successfully: " + data.original_name + extra);
-          addMessage("bot", `✅ Uploaded: ${data.original_name}\nNow you can ask multiple questions about this document.`);
+          addMessage("bot", "✅ Uploaded: " + data.original_name);
           fileInput.value = "";
           await refreshActiveDoc();
         } else {
           showStatus("❌ " + (data.message || "Upload failed."));
+          addMessage("bot", "❌ " + (data.message || "Upload failed."));
         }
       } catch (err) {
         console.error(err);
-        showStatus("❌ Upload failed. Please try again.");
+        showStatus("❌ Upload failed.");
+        addMessage("bot", "❌ Upload failed.");
       } finally {
         uploadBtn.disabled = false;
       }
     });
 
-    // Ask
+    // ===================== ASK HELPERS =====================
+    
+    async function askBackend(question, lang, inputType) {
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: question,
+          lang: lang || lastLang,
+          input_type: inputType || "text"   // ✅ NEW
+        })
+      });
+
+      return await response.json();
+    }
+    
+    // ===================== TEXT ASK =====================
     async function sendQuestion(q) {
       q = (q || "").trim();
+
       if (!q) {
-        addMessage("bot", "⚠️ Please type a question first.");
+        addMessage("bot", "⚠️ Please type a question.");
         return;
       }
 
@@ -170,21 +379,19 @@
       sendBtn.disabled = true;
 
       try {
-        const response = await fetch("/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question: q })
-        });
+        const typedLang = detectTextLanguage(q);
+        lastLang = typedLang;
 
-        const data = await response.json();
+        const data = await askBackend(q, typedLang, "text");
         if (data.success) {
-          addMessage("bot", data.answer || "No answer returned.");
+          const answer = data.answer || "No answer returned.";
+          addMessage("bot", answer);
         } else {
           addMessage("bot", "❌ " + (data.message || "Ask failed."));
         }
       } catch (err) {
         console.error(err);
-        addMessage("bot", "❌ Ask failed. Check server logs.");
+        addMessage("bot", "❌ Ask failed.");
       } finally {
         sendBtn.disabled = false;
       }
@@ -205,16 +412,149 @@
       }
     });
 
-    // Chips
-    document.querySelectorAll(".chip").forEach(chip => {
+    document.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", async () => {
         await sendQuestion(chip.getAttribute("data-q"));
       });
     });
 
-    // Start
+    // ===================== VOICE: RECORD -> /stt -> /ask -> /tts =====================
+    async function startRecording() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+        const options = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+        ? { mimeType: "audio/webm;codecs=opus" }
+        : {};
+        
+        mediaRecorder = new MediaRecorder(stream, options);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            audioChunks.push(e.data);
+          }
+        };
+        
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+
+          stopRecUI();
+          recording = false;
+
+          const blob = new Blob(
+            audioChunks,
+            { type: mediaRecorder.mimeType || "audio/webm" }
+          );
+
+          const formData = new FormData();
+          formData.append("audio", blob, "voice.webm");
+          formData.append("lang", selectedVoiceLang || "en");
+
+          addMessage("bot", "🟦 Listening...");
+
+          let sttData;
+          try {
+            const res = await fetch("/stt", {
+              method: "POST",
+              body: formData
+            });
+            sttData = await res.json();
+          } catch (e) {
+            console.error(e);
+            addMessage("bot", "❌ STT request failed.");
+            return;
+          }
+          if (!sttData.success) {
+            addMessage("bot", "❌ Speech recognition failed: " + (sttData.message || ""));
+            return;
+          }
+
+          const text = (sttData.text || "").trim();
+          lastLang = selectedVoiceLang;
+
+          if (!text) {
+            addMessage("bot", "⚠️ I couldn’t hear anything. Try again.");
+            return;
+          }
+
+          addMessage("user", "🎤 " + text);
+
+          let askData;
+          try {
+            askData = await askBackend(text, lastLang, "voice");
+          } catch (e) {
+            console.error(e);
+            addMessage("bot", "❌ Ask failed.");
+            return;
+          }
+
+          if (!askData.success) {
+            addMessage("bot", "❌ Ask failed: " + (askData.message || ""));
+            return;
+          }
+
+          const answer = askData.answer || "";
+          addMessage("bot", answer, askData.audio_url);
+
+      // ✅ Auto play voice reply
+          if (askData.audio_url) {
+            if (currentAudio) {
+              currentAudio.pause();
+              currentAudio.currentTime = 0;
+            }
+
+            currentAudio = new Audio(askData.audio_url + "?t=" + Date.now());
+            await currentAudio.play();
+          }
+        };
+
+    // ✅ MUST be inside try
+        mediaRecorder.start();
+        recording = true;
+        startRecUI();
+      
+      } catch (err) {
+        console.error(err);
+        stopRecUI();
+        recording = false;
+        addMessage("bot", "❌ Microphone permission denied or not available.");
+      }
+    }
+
+    function stopRecording() {
+      if (!mediaRecorder || mediaRecorder.state === "inactive") {
+        stopRecUI();
+        recording = false;
+        return;
+      }
+      mediaRecorder.stop();
+    }
+
+    micBtn.addEventListener("click", async () => {
+      if (!recording) {
+        openLanguageModal();
+      } else {
+        stopRecording();
+      }
+    });
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        selectedVoiceLang = btn.getAttribute("data-lang") || "en";
+        lastLang = selectedVoiceLang;
+        closeLanguageModal();
+        await startRecording();
+      });
+    });
+
+    langCloseBtn.addEventListener("click", () => {
+      closeLanguageModal();
+    });
+
+    // ===================== START =====================
     refreshActiveDoc();
-    addMessage("bot", "👋 Upload a government PDF, then chat with me. Ask multiple questions about the same document.");
+    addMessage("bot", "👋 Upload a government PDF/image, then ask questions. Use 🎤 for voice and the reply controls to listen.");
   </script>
 
 </body>

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+uploads/raw/
+uploads/processed/
+files_for_test/
+vector_store/
+voice_audio/

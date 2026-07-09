@@ -179,3 +179,12 @@ footer {
   font-size: 13px;
   color: #607d8b;
 }
+.gov-logo{
+    width: 320px;
+    margin-bottom: 25px;
+}
+
+.hero{
+    text-align: center;
+    padding: 80px 20px;
+}
